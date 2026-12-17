@@ -1,5 +1,7 @@
 # MLA Codex VN — Cẩm nang Tướng, Kỹ năng & Đội hình Meta (Mobile Legends: Adventure)
 
+**Trang web trực tuyến (GitHub Pages):** https://leduy1304.github.io/MLA_Guide_Website/
+
 Ứng dụng web **song ngữ Tiếng Việt (mặc định) / Tiếng Anh** dành cho cộng đồng người chơi **Mobile Legends: Adventure (MLA)**. Dự án chạy **100% client-side** (không quảng cáo, không theo dõi, không cần backend), lưu toàn bộ dữ liệu cá nhân ngay trên trình duyệt (`localStorage`) kèm sao lưu JSON và chia sẻ đội hình qua link/ảnh PNG.
 
 ---
