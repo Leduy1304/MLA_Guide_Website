@@ -30,6 +30,16 @@ function roundRect(
   ctx.closePath();
 }
 
+function loadImage(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
 export async function exportTeamAsPng(options: {
   title: string;
   subtitle?: string;
@@ -39,6 +49,18 @@ export async function exportTeamAsPng(options: {
   if (document.fonts?.ready) {
     await document.fonts.ready;
   }
+
+  // Preload local same-origin portraits for all slotted heroes
+  const slotHeroIds = Object.values(options.slots).filter((id): id is string => Boolean(id));
+  const portraitEntries = await Promise.all(
+    slotHeroIds.map(async (id) => {
+      const hero = getHeroById(id);
+      const src = hero?.imageUrl ?? `${import.meta.env.BASE_URL}images/heroes/${id}.webp`;
+      const img = await loadImage(src);
+      return [id, img] as const;
+    })
+  );
+  const portraitMap = new Map<string, HTMLImageElement | null>(portraitEntries);
 
   const width = 1200;
   const height = 680;
@@ -123,7 +145,7 @@ export async function exportTeamAsPng(options: {
         return;
       }
 
-      // Emblem Avatar Circle/Box
+      // Avatar Box (real portrait with monogram fallback)
       const primaryColor = FACTION_HEX[hero.factions[0]];
       const secondaryColor = FACTION_HEX[hero.factions[1] ?? hero.factions[0]];
       const avX = col.x + 18;
@@ -137,22 +159,31 @@ export async function exportTeamAsPng(options: {
       ctx.fillStyle = avGrad;
       ctx.fill();
 
+      const portrait = portraitMap.get(hero.id);
+      if (portrait) {
+        ctx.save();
+        roundRect(ctx, avX, avY, avSize, avSize, 14);
+        ctx.clip();
+        ctx.drawImage(portrait, avX, avY, avSize, avSize);
+        ctx.restore();
+      } else {
+        const initials = hero.name
+          .split(' ')
+          .map((w) => w[0])
+          .join('')
+          .slice(0, 2)
+          .toUpperCase();
+        ctx.fillStyle = '#090e1a';
+        ctx.font = '800 26px "Be Vietnam Pro", Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(initials, avX + avSize / 2, avY + 49);
+        ctx.textAlign = 'left';
+      }
+
+      roundRect(ctx, avX, avY, avSize, avSize, 14);
       ctx.lineWidth = 2.5;
       ctx.strokeStyle = hero.rarity === 'UR' ? '#fde68a' : '#e2e8f0';
       ctx.stroke();
-
-      // Monogram
-      const initials = hero.name
-        .split(' ')
-        .map((w) => w[0])
-        .join('')
-        .slice(0, 2)
-        .toUpperCase();
-      ctx.fillStyle = '#090e1a';
-      ctx.font = '800 26px "Be Vietnam Pro", Inter, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(initials, avX + avSize / 2, avY + 49);
-      ctx.textAlign = 'left';
 
       // Tier pill on avatar
       roundRect(ctx, avX + avSize - 32, avY + avSize - 22, 34, 22, 6);

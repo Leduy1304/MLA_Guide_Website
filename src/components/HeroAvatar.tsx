@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import type { Hero, Tier } from '../types';
 import { FACTION_COLORS, getTierClass } from './Badges';
 
@@ -18,6 +18,13 @@ export const HeroAvatar: React.FC<HeroAvatarProps> = ({
   const activeTier = tier ?? hero.pveTier;
   const f1 = FACTION_COLORS[hero.factions[0]];
   const f2 = FACTION_COLORS[hero.factions[1] ?? hero.factions[0]];
+
+  const imgSrc = hero.imageUrl ?? `${import.meta.env.BASE_URL}images/heroes/${hero.id}.webp`;
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [imgSrc]);
 
   const initials = hero.name
     .split(' ')
@@ -48,33 +55,41 @@ export const HeroAvatar: React.FC<HeroAvatarProps> = ({
           background: `linear-gradient(135deg, ${f1.gradFrom} 0%, ${f2.gradTo} 100%)`,
         }}
       >
-        {/* Subtle luminous crest overlay */}
-        <svg
-          viewBox="0 0 64 64"
-          className="absolute inset-0 h-full w-full opacity-25 pointer-events-none"
-          aria-hidden="true"
-        >
-          <circle cx="32" cy="32" r="24" fill="none" stroke="white" strokeWidth="1.5" strokeDasharray="4 3" />
-          <polygon points="32,8 52,32 32,56 12,32" fill="none" stroke="white" strokeWidth="1.2" />
-        </svg>
-
-        {hero.imageUrl ? (
-          <img src={hero.imageUrl} alt={hero.name} className="h-full w-full object-cover" />
+        {!imgFailed ? (
+          <img
+            src={imgSrc}
+            alt={hero.name}
+            loading="lazy"
+            decoding="async"
+            onError={() => setImgFailed(true)}
+            className="h-full w-full object-cover relative z-10"
+          />
         ) : (
-          <div className="relative z-10 flex flex-col items-center justify-center text-white drop-shadow">
-            <span
-              className={`font-extrabold tracking-tight ${
-                size === 'sm' ? 'text-sm' : size === 'lg' ? 'text-2xl' : 'text-lg'
-              }`}
+          <>
+            {/* Subtle luminous crest fallback */}
+            <svg
+              viewBox="0 0 64 64"
+              className="absolute inset-0 h-full w-full opacity-25 pointer-events-none"
+              aria-hidden="true"
             >
-              {initials}
-            </span>
-            {size !== 'sm' && (
-              <span className="text-[9px] font-bold uppercase tracking-widest opacity-85 -mt-0.5">
-                {hero.heroClass.slice(0, 4)}
+              <circle cx="32" cy="32" r="24" fill="none" stroke="white" strokeWidth="1.5" strokeDasharray="4 3" />
+              <polygon points="32,8 52,32 32,56 12,32" fill="none" stroke="white" strokeWidth="1.2" />
+            </svg>
+            <div className="relative z-10 flex flex-col items-center justify-center text-white drop-shadow">
+              <span
+                className={`font-extrabold tracking-tight ${
+                  size === 'sm' ? 'text-sm' : size === 'lg' ? 'text-2xl' : 'text-lg'
+                }`}
+              >
+                {initials}
               </span>
-            )}
-          </div>
+              {size !== 'sm' && (
+                <span className="text-[9px] font-bold uppercase tracking-widest opacity-85 -mt-0.5">
+                  {hero.heroClass.slice(0, 4)}
+                </span>
+              )}
+            </div>
+          </>
         )}
       </div>
 
