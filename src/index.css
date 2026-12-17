@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-canvas: #0b101d;
+  --bg-header: #0d1323;
+  --bg-surface: #111829;
+  --bg-surface-hover: #172138;
+  --bg-elevated: #0d1424;
+  --bg-pill: #182236;
+  --bg-pill-hover: #22304c;
+  --border-subtle: #202c44;
+  --border-strong: #2d3d5e;
+  --border-ur: rgba(245, 184, 46, 0.45);
+  --accent-gold: #f5b82e;
+  --accent-gold-solid: #f5b82e;
+  --accent-gold-text: #0b101d;
+  --accent-gold-bg: rgba(245, 184, 46, 0.14);
+  --accent-gold-border: rgba(245, 184, 46, 0.52);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8b9bb4;
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65);
+  --backdrop: rgba(6, 10, 19, 0.78);
+}
+
+[data-theme="light"] {
+  --bg-canvas: #f2f5fa;
+  --bg-header: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f8fafc;
+  --bg-elevated: #f1f5f9;
+  --bg-pill: #eef2f7;
+  --bg-pill-hover: #e2e8f0;
+  --border-subtle: #dbe3ef;
+  --border-strong: #cbd5e1;
+  --border-ur: rgba(217, 119, 6, 0.55);
+  --accent-gold: #b45309;
+  --accent-gold-solid: #f59e0b;
+  --accent-gold-text: #0f172a;
+  --accent-gold-bg: rgba(245, 158, 11, 0.14);
+  --accent-gold-border: rgba(217, 119, 6, 0.45);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-modal: 0 20px 54px rgba(15, 23, 42, 0.18);
+  --backdrop: rgba(15, 23, 42, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "tnum" 1;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Reusable semantic surfaces & pills */
+.mla-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.mla-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.mla-pill {
+  background-color: var(--bg-pill);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
+
+.mla-pill:hover {
+  background-color: var(--bg-pill-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.mla-pill-active {
+  background-color: var(--accent-gold-bg);
+  border: 1px solid var(--accent-gold-border);
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.mla-btn-gold {
+  background-color: var(--accent-gold-solid);
+  color: var(--accent-gold-text);
+  font-weight: 700;
+  transition: filter 150ms ease, transform 120ms ease;
+}
+
+.mla-btn-gold:hover {
+  filter: brightness(1.06);
+}
+
+.mla-btn-gold:active {
+  transform: scale(0.98);
+}
+
+.hero-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 180ms ease, transform 160ms ease, box-shadow 180ms ease;
+}
+
+.hero-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.hero-card-ur {
+  border-color: var(--border-ur);
+}
+
+.hero-card-ur:hover {
+  border-color: var(--accent-gold-solid);
+}
+
+/* Tier badges */
+.tier-Splus {
+  background: linear-gradient(135deg, #f5b82e, #d97706);
+  color: #0b101d;
+  border: 1px solid #fde68a;
+}
+
+.tier-S {
+  background: rgba(245, 184, 46, 0.2);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 184, 46, 0.55);
+}
+[data-theme="light"] .tier-S {
+  background: #fef3c7;
+  color: #b45309;
+  border-color: #f59e0b;
+}
+
+.tier-A {
+  background: rgba(168, 85, 247, 0.2);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+}
+[data-theme="light"] .tier-A {
+  background: #f3e8ff;
+  color: #7e22ce;
+  border-color: #c084fc;
+}
+
+.tier-B {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+[data-theme="light"] .tier-B {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #38bdf8;
+}
+
+.tier-C {
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+[data-theme="light"] .tier-C {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #94a3b8;
+}
+
+.tier-D {
+  background: rgba(100, 116, 139, 0.15);
+  color: #94a3b8;
+  border: 1px solid rgba(100, 116, 139, 0.3);
+}
+[data-theme="light"] .tier-D {
+  background: #e2e8f0;
+  color: #64748b;
+  border-color: #94a3b8;
+}
+
+.tier-New {
+  background: rgba(6, 182, 212, 0.2);
+  color: #22d3ee;
+  border: 1px solid rgba(6, 182, 212, 0.5);
+}
+[data-theme="light"] .tier-New {
+  background: #cffafe;
+  color: #0e7490;
+  border-color: #06b6d4;
+}
+
+.tier-Fodder {
+  background: rgba(100, 116, 139, 0.14);
+  color: #94a3b8;
+  border: 1px solid rgba(100, 116, 139, 0.3);
+}
+[data-theme="light"] .tier-Fodder {
+  background: #e2e8f0;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+/* Light mode contrast overrides for faction/rarity pills */
+[data-theme="light"] .faction-badge {
+  background-color: #f8fafc !important;
+  color: #1e293b !important;
+}
+[data-theme="light"] .rarity-UR {
+  background-color: #fef3c7 !important;
+  color: #92400e !important;
+  border-color: #f59e0b !important;
+}
+[data-theme="light"] .rarity-SSR {
+  background-color: #f3e8ff !important;
+  color: #6b21a8 !important;
+  border-color: #c084fc !important;
+}
+[data-theme="light"] .rarity-SR {
+  background-color: #e0f2fe !important;
+  color: #075985 !important;
+  border-color: #38bdf8 !important;
+}
+[data-theme="light"] .rarity-R {
+  background-color: #e2e8f0 !important;
+  color: #334155 !important;
+  border-color: #94a3b8 !important;
+}
+
+/* Hide scrollbars cleanly for horizontal tabs on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
