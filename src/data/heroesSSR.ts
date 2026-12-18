@@ -2,6 +2,107 @@ import type { Hero } from '../types';
 
 export const HEROES_SSR: Hero[] = [
   {
+    id: 'vespertine-asta',
+    name: 'Vespertine Asta',
+    subtitle: { vi: 'Asta Hoàng Hôn — Kẻ Đơn Độc Hướng Ngoại', en: 'Outgoing Loner' },
+    rarity: 'SSR',
+    factions: ['Dark', 'Martial'],
+    isHybrid: true,
+    heroClass: 'Fighter',
+    equipType: 'Medium',
+    releaseYear: 2026,
+    pveTier: '?',
+    pvpTier: '?',
+    investment: 'SV30 • O9 (Tướng mới 12/2026)',
+    investmentNote: {
+      vi: 'Đấu sĩ Hợp Huyết Dark/Martial mới (12/2026) chuyên lao hàng sau & phá Giáp Ảo. Đạt ngưỡng sức mạnh lớn ở SV20/30 (60% Giảm ST + bỏ qua 30% Phòng Thủ) và O6/O9 (+600 Nội Năng mở trận, reset hồi chiêu nội tại khi dùng Chiêu Cuối).',
+      en: 'New Dec 2026 Dark/Martial Hybrid Fighter excelling at backline dives & anti-shield bursts. Spikes heavily at SV20/30 (60% DMG Red. + 30% DEF ignore) and O6/O9 (+600 opening Energy & passive cooldown reset on Ult).',
+    },
+    recommendedArtifact: 'Lion Sword / Dragon Jade',
+    recommendedPet: 'Griffin / Sandram',
+    roles: [
+      { vi: 'Đấu sĩ Phá Khiên', en: 'Shield-Breaker Fighter' },
+      { vi: 'Ám sát hàng sau', en: 'Backline Diver' },
+    ],
+    roleFlags: { carry: true, tank: true, cc: true },
+    mechanics: [
+      'shield',
+      'aoe',
+      'backline_dive',
+      'knockback_pull',
+      'stun',
+      'invincible',
+      'heal',
+      'summon',
+      'cc_immunity',
+      'max_hp_dmg',
+      'shield_break',
+      'cleanse',
+      'self_energy',
+      'dmg_reduction',
+      'true_dmg',
+      'transform',
+    ],
+    skills: [
+      {
+        name: { vi: 'Lễ Đăng Quang Cuối Cùng', en: 'Final Coronation' },
+        type: 'Ultimate',
+        description: {
+          vi: 'Tự cường hóa tăng 60% Sức Mạnh và tạo Giáp Ảo bằng 600% Sức Mạnh trong 8s, đồng thời gây 450% ST lên mục tiêu gần đó. Mở rộng tầm Điệu Hồng Ân Ma Quỷ và thay đánh thường bằng chuỗi Săn Mồi Trong Đêm Tối → Điệu Hồng Ân Ma Quỷ. Lv.2: Tước đoạt 10% Sức Mạnh mục tiêu bị đánh (tối đa 50% ATK bản thân).',
+          en: 'Buffs ATK by +60%, grants a 600% ATK Shield for 8s, and deals 450% ATK AoE DMG. Widens Scarlet Flurry range and chains Duskstalker → Scarlet Flurry. Lv.2: Steals 10% target ATK per hit (up to 50% own ATK).',
+        },
+        mechanics: ['shield', 'aoe', 'transform'],
+      },
+      {
+        name: { vi: 'Săn Mồi Trong Đêm Tối', en: 'Duskstalker' },
+        type: 'Skill',
+        description: {
+          vi: 'Lướt về phía mục tiêu xa nhất, Hất Tung mục tiêu này và Đẩy Lùi các mục tiêu trên đường đi, gây 200% → 270% Sức Mạnh (Lv.2). Tạm thời miễn sát thương khi lướt, hồi HP đã mất và để lại Quỷ Ảnh hứng sát thương hộ. Lv.3: Quỷ Ảnh hấp thụ phần lớn Khống Chế nhắm vào Asta Hoàng Hôn.',
+          en: 'Dashes to the farthest enemy, knocking them airborne and knocking back foes along the path for 200%–270% ATK DMG. Briefly immune during dash, heals lost HP, and leaves a Phantom that soaks damage and most CC (Lv.3).',
+        },
+        mechanics: ['backline_dive', 'knockback_pull', 'stun', 'invincible', 'heal', 'summon', 'cc_immunity'],
+      },
+      {
+        name: { vi: 'Điệu Hồng Ân Ma Quỷ', en: 'Scarlet Flurry' },
+        type: 'Skill',
+        description: {
+          vi: 'Gây ST xung quanh bằng 130% Sức Mạnh + 8% Giới Hạn HP mục tiêu (tối đa 800% ATK bản thân) và gây thêm ST lớn lên mục tiêu có Giáp Ảo. Miễn nhiễm hầu hết Khống Chế và hiệu ứng Thay Đổi Mục Tiêu khi thi triển. Lv.2: Mỗi lần dùng Lễ Đăng Quang Cuối Cùng tăng +1 đòn tấn công (tối đa 6 đòn).',
+          en: 'Deals 130% ATK + 8% target Max HP AoE DMG (capped at 800% ATK) plus bonus anti-shield DMG while immune to most CC and target-switch effects. Lv.2: Each Ultimate adds +1 slash (up to 6 hits).',
+        },
+        mechanics: ['aoe', 'max_hp_dmg', 'cc_immunity', 'shield_break'],
+      },
+      {
+        name: { vi: 'Mãi Mãi Là Bao Lâu', en: 'Eternal Encore' },
+        type: 'Passive',
+        description: {
+          vi: 'Khi HP giảm xuống 30%, ngay lập tức xóa bỏ Khống Chế (Cleanse) và tự kích hoạt Săn Mồi Trong Đêm Tối (hồi chiêu 16s). Phá vỡ Giáp Ảo mục tiêu hồi 120 → 160 Nội Năng (Lv.3). Lv.2: Nội Năng Quỷ Ảnh nhận khi trúng đòn được chuyển sang cho Asta Hoàng Hôn.',
+          en: 'At 30% HP, instantly cleanses CC and triggers Duskstalker (16s CD). Breaking enemy shields restores 120–160 Energy (Lv.3). Lv.2: Energy gained by Phantom on hits transfers to Vespertine Asta.',
+        },
+        mechanics: ['cleanse', 'self_energy', 'shield_break'],
+      },
+    ],
+    svOrlayGlory: {
+      sv: {
+        vi: 'Phán Quyết Chạng Vạng (Bữa Tiệc Không Hồi Kết): Trong thời gian Lễ Đăng Quang Cuối Cùng, nhận 30% → 60% Giảm ST (SV20) và bỏ qua 30% Phòng Thủ mục tiêu (SV30). Chỉ số Max SV30: +9% Tăng ST, +32 Tốc Độ, +14% HP, +21% Sức Mạnh.',
+        en: 'Twilight Verdict (Endless Feast): During Final Coronation, gains 30% → 60% Damage Reduction (SV20) and ignores 30% target DEF (SV30). Max SV30 stats: +9% DMG, +32 Speed, +14% HP, +21% ATK.',
+      },
+      orlay: {
+        vi: 'Liêm Trinh Mùa Thu Hoạch: O3 nhận +50 Kháng Bạo & +50 Bạo Kích; O6 nhận 600 Nội Năng trong 4s đầu trận và +100% Hồi Nội Năng từ ST thường khi có Giáp Ảo; O9 thi triển Chiêu Cuối sẽ đặt lại hồi chiêu Mãi Mãi Là Bao Lâu.',
+        en: 'Harvest Scythe: O3 grants +50 Crit Res & +50 Crit; O6 grants +600 Energy over first 4s & +100% normal-attack Energy while shielded; O9 resets Eternal Encore cooldown on every Ultimate.',
+      },
+      glory: {
+        vi: 'G8 tăng Sức Mạnh, Chí Mạng và Tốc Độ để lao hàng sau & kích chuỗi chém 6 đòn nhanh hơn.',
+        en: 'G8 boosts ATK, Crit, and Agility to ramp 6-hit Scarlet Flurry chains faster.',
+      },
+    },
+    partners: [
+      { heroId: 'miracle-clara', type: 'meta', note: { vi: 'Cùng hệ Hợp Huyết Dark/Martial & bảo kê bất tử khi lao hàng sau', en: 'Shared Dark/Martial Hybrid & Death Immunity safety' } },
+      { heroId: 'angela', type: 'meta', note: { vi: 'Bơm nộ liên tục để tích đủ 6 đòn chém & reset nội tại O9', en: 'Rapid Ult cycling for 6-hit flurry & O9 resets' } },
+      { heroId: 'ruby', type: 'tactical', note: { vi: 'Gom địch ở Tháp Martial cho Điệu Hồng Ân Ma Quỷ chém AoE', en: 'Groups Martial Tower foes for Scarlet Flurry AoE' } },
+      { heroId: 'nana', type: 'tactical', note: { vi: 'Hồi máu & hồi sinh cho đội hình Tháp Martial', en: 'Martial Tower sustain & revive backup' } },
+    ],
+  },
+  {
     id: 'angela',
     name: 'Angela',
     subtitle: { vi: 'Thỏ Con Đáng Yêu', en: 'BunnyLove' },

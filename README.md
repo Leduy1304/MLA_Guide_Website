@@ -8,7 +8,7 @@
 
 ## Tính năng nổi bật
 
-1. **⚔ Tướng & Kỹ năng (61 tướng tiêu biểu 2026 — 20 UR, 39 SSR, 2 SR/R)**
+1. **⚔ Tướng & Kỹ năng (62 tướng tiêu biểu 2026 — 20 UR, 40 SSR, 2 SR/R)**
    - Chuyển đổi nhanh giữa bảng xếp hạng **Tier PvE** và **Tier PvP (Honor Arena)**.
    - Tìm kiếm theo tên tướng, biệt danh, tên kỹ năng hoặc hiệu ứng bằng cả Tiếng Việt và Tiếng Anh.
    - Bộ lọc đa tầng: **Hạng Tier**, **Độ hiếm (UR/SSR/SR/R)**, **Hệ/Phe** (*Elemental, Tech, Martial, Light, Dark, Order, Chaos, Astral, Hybrid, Primal UR, Legion Skill UR*), **Vai trò (Class)**, **Loại trang bị** và bộ lọc chuyên sâu theo **37 Cơ chế chiến đấu** với chế độ **Khớp TẤT CẢ (AND)** hoặc **Khớp BẤT KỲ (OR)**.
