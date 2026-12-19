@@ -2118,6 +2118,57 @@ export const HEROES_SSR: Hero[] = [
     ],
   },
   {
+    id: 'hwang-jini',
+    name: 'Hwang Jini',
+    subtitle: { vi: 'Mỹ Nhân Trăng Khuyết', en: 'Moonlight Beauty' },
+    rarity: 'SSR',
+    factions: ['Order'],
+    heroClass: 'Mage',
+    equipType: 'Light',
+    releaseYear: 2021,
+    pveTier: 'B',
+    pvpTier: 'D',
+    investment: 'SV20 • O6 (Thay thế Minos Trial 4)',
+    investmentNote: {
+      vi: 'Pháp sư hệ Order chuyên tạo phân thân Fox-fire và khuếch đại sát thương đơn mục tiêu — dùng thay thế tốt cho Beatrice ở Minos Trial 4.',
+      en: 'Order Mage using Fox-fire summons and single-target amp — strong substitute for Beatrice in Minos Trial 4.',
+    },
+    recommendedArtifact: 'Staff of Aurora / Potion of Nature',
+    recommendedPet: 'Moonwolf / Ninetails',
+    roles: [{ vi: 'Thay thế Minos Trial 4', en: 'Minos Trial 4 Sub' }, { vi: 'Pháp sư Triệu hồi', en: 'Summoner Mage' }],
+    roleFlags: { carry: true },
+    mechanics: ['summon', 'aoe', 'self_energy', 'team_buffs', 'def_shred'],
+    skills: [
+      {
+        name: { vi: 'Vũ Điệu Hồ Ly', en: 'Dance of the Fox' },
+        type: 'Ultimate',
+        description: {
+          vi: 'Triệu hồi Hồ Hỏa tấn công liên hoàn mục tiêu và giảm phòng thủ kẻ địch.',
+          en: 'Summons Fox Spirits dealing rapid bursts and shredding target defenses.',
+        },
+        mechanics: ['summon', 'aoe', 'def_shred'],
+      },
+      {
+        name: { vi: 'Hồn Hoa Nguyệt Quang', en: 'Moonlit Blossom' },
+        type: 'Skill',
+        description: {
+          vi: 'Hồi nhanh Nội Năng cho bản thân và tăng sát thương kỹ năng.',
+          en: 'Rapidly builds self Energy and amplifies team damage.',
+        },
+        mechanics: ['self_energy', 'team_buffs'],
+      },
+    ],
+    svOrlayGlory: {
+      sv: { vi: 'SV20/30 tăng số lượng Hồ Hỏa và tốc độ nổ dame.', en: 'SV20/30 scales Fox Spirit count and burst.' },
+      orlay: { vi: 'O6 tăng sát thương khi thay thế ở Minos Trial 4.', en: 'O6 boosts Minos Trial 4 damage.' },
+      glory: { vi: 'Tùy chọn.', en: 'Optional.' },
+    },
+    partners: [
+      { heroId: 'agnes', type: 'tactical', note: { vi: 'Thay thế Beatrice ở Minos Trial 4 Fiery Downfall', en: 'Beatrice substitute in Minos Trial 4' } },
+      { heroId: 'akashic', type: 'tactical', note: { vi: 'Cộng hưởng hệ Order', en: 'Order Resonance synergy' } },
+    ],
+  },
+  {
     id: 'alice',
     name: 'Alice',
     subtitle: { vi: 'Nữ Hoàng Tận Thế', en: 'Queen of Apocalypse' },

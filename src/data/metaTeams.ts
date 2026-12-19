@@ -228,6 +228,41 @@ export const META_TEAMS: MetaTeam[] = [
     },
     substitutes: [{ replaceHeroId: 'wistful-feng', alternatives: ['feng'] }],
   },
+  {
+    id: 'minos-trial-4',
+    name: {
+      vi: 'Minos Trial 4 — Fiery Downfall (426k–427k)',
+      en: 'Minos Trial 4 — Fiery Downfall (426k–427k Top Meta)',
+    },
+    mode: 'minos',
+    pveSubMode: 'boss',
+    tier: 'S+',
+    budget: 'endgame_ur',
+    relic: 'Dark Whisperer (5★) / Time Cube',
+    stageRule: {
+      vi: 'Ải kỹ thuật cao nhất (kiểu Boss Bang hội!) — đòi hỏi canh bấm Ult thủ công cực kỳ chuẩn xác.',
+      en: 'Most technical stage (Guild Boss style!) — demands surgical manual Ult control.',
+    },
+    slots: {
+      backTop: { heroId: 'beatrice', role: { vi: 'Beatrice (Potion of Nature)', en: 'Beatrice (Potion of Nature)' } },
+      backBot: { heroId: 'singularity-lunox', role: { vi: 'UR Lunox (A0+ • thay: Florence)', en: 'UR Lunox (A0+ • sub: Florence)' } },
+      midTop: { heroId: 'aeon-rista', role: { vi: 'UR Rista (1★ đỏ ok • Magic Codex)', en: 'UR Rista (1 red ★ ok • Magic Codex)' } },
+      midBot: { heroId: 'angela', role: { vi: 'SSR Angela (Búp bê lên Agnes)', en: 'SSR Angela (Doll on Agnes)' } },
+      front: { heroId: 'agnes', role: { vi: 'Chủ lực chính (Glory Marksman)', en: 'Max Carry (Glory Marksman)' } },
+    },
+    summary: {
+      vi: 'Đội hình chuẩn cuối 2026 đạt 426k–427k điểm! Singularity Lunox thế chỗ Florence (nếu bạn đi Trial 2 đạt 415k+ bằng UR Lunox thì đưa Florence sang đây để lấy điểm cao hơn nữa!). Chỉ dùng Dark Whisperer khi đạt 5★ vàng (nếu chưa đủ hãy dùng Microcosmos, Time Cube hoặc Essence of Fire).',
+      en: 'Real Dec 2026 426k–427k squad! Singularity Lunox fills in for Florence (if your account can clear 415k+ in Trial 2 using UR Lunox, bring Florence here for even higher score!). Only use Dark Whisperer at 5 yellow ★ (otherwise Microcosmos, Time Cube, or Essence of Fire).',
+    },
+    manualTiming: {
+      vi: '3 NGUYÊN TẮC VÀNG CANH TAY: (1) Tạm dừng đầu trận và TẮT auto-ult của Agnes (tránh lỗi búp bê Angela!) rồi chỉ bấm Ult Agnes ĐÚNG 3 LẦN (1-2-3; tuyệt đối không bấm lần 4!); (2) Gắn Potion of Nature cho Beatrice để cô Ult TRƯỚC lần Astral Time Pause đầu tiên (+15–20k điểm!); (3) Giữ Ult đầu của Aeon Rista đến ~40s (buff đủ cả đội), sau đó mới bật Auto!',
+      en: '3 GOLDEN MANUAL RULES: (1) Pause at start and TURN OFF Agnes auto-ult gear (prevents Angela-doll bug!) and click Agnes Ult ONLY 3 TIMES (1-2-3; never click a 4th!); (2) Equip Potion of Nature on Beatrice so she Ults BEFORE the 1st Astral Time Pause (+15–20k pts!); (3) Hold Aeon Rista first Ult until ~40s (buff on all allies), then switch to Auto!',
+    },
+    substitutes: [
+      { replaceHeroId: 'singularity-lunox', alternatives: ['florence'] },
+      { replaceHeroId: 'beatrice', alternatives: ['hwang-jini'] },
+    ],
+  },
 
   // 3. GUILD BOSS (3)
   {

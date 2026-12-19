@@ -8,7 +8,7 @@
 
 ## Tính năng nổi bật
 
-1. **⚔ Tướng & Kỹ năng (62 tướng tiêu biểu 2026 — 20 UR, 40 SSR, 2 SR/R)**
+1. **⚔ Tướng & Kỹ năng (63 tướng tiêu biểu 2026 — 20 UR, 41 SSR, 2 SR/R)**
    - Chuyển đổi nhanh giữa bảng xếp hạng **Tier PvE** và **Tier PvP (Honor Arena)**.
    - Tìm kiếm theo tên tướng, biệt danh, tên kỹ năng hoặc hiệu ứng bằng cả Tiếng Việt và Tiếng Anh.
    - Bộ lọc đa tầng: **Hạng Tier**, **Độ hiếm (UR/SSR/SR/R)**, **Hệ/Phe** (*Elemental, Tech, Martial, Light, Dark, Order, Chaos, Astral, Hybrid, Primal UR, Legion Skill UR*), **Vai trò (Class)**, **Loại trang bị** và bộ lọc chuyên sâu theo **37 Cơ chế chiến đấu** với chế độ **Khớp TẤT CẢ (AND)** hoặc **Khớp BẤT KỲ (OR)**.
@@ -17,7 +17,7 @@
 2. **✦ Tra cứu theo Cơ chế (37 Cơ chế / 5 Nhóm)**
    - Chọn từng cơ chế (*Khống chế, Sinh tồn, Năng lượng & Nhịp độ, Sát thương & Mục tiêu, Buff & Đa dụng*) để lọc chính xác tướng và đoạn mô tả kỹ năng kích hoạt.
 
-3. **❖ Đội hình Meta (16 đội hình chuẩn 2026)**
+3. **❖ Đội hình Meta (17 đội hình chuẩn 2026)**
    - Chia sẵn theo 5 chế độ: **Chiến dịch & Tháp**, **Minos Trial (4 bản đồ)**, **Boss Bang hội (Hàng ngày)**, **Bình minh Tận thế (Apocalypse Dawn)** và **PvP / Đấu trường**.
    - Hiển thị sơ đồ **2-2-1 (`Back / Mid / Front`)**, bộ đếm số tướng bạn đang sở hữu (`X/5`), luật ải, hướng dẫn **Canh Ult thủ công**, chip gợi ý **tướng thay thế**, nút **Xuất ảnh PNG** và **Mở trong Xếp Đội hình →**.
 
